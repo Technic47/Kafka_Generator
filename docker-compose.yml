@@ -1,0 +1,45 @@
+version: '3.1'
+
+services:
+  generator1:
+    build:
+      context: .
+    restart: always
+    environment:
+      kafkaUrl: host.docker.internal:9092
+      GROUP_ID: generator1
+    deploy:
+        mode: replicated
+        replicas: 2
+    networks:
+      kafka-network:
+
+  generator2:
+    build:
+      context: .
+    restart: always
+    environment:
+      kafkaUrl: host.docker.internal:9092
+      GROUP_ID: generator2
+    deploy:
+      mode: replicated
+      replicas: 2
+    networks:
+      kafka-network:
+
+  generator3:
+    build:
+      context: .
+    restart: always
+    environment:
+      kafkaUrl: host.docker.internal:9092
+      GROUP_ID: generator3
+    deploy:
+      mode: replicated
+      replicas: 2
+    networks:
+      kafka-network:
+
+networks:
+  kafka-network:
+
